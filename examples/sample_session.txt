@@ -1,0 +1,26 @@
+$ python thompson_search.py "a(b|c)*d" "zzabccdzz"
+{"matched": true, "end_offsets": [7], "mode": "search"}
+
+$ python thompson_search.py "a(b|c)*d" "zzabxdzz"
+{"matched": false, "end_offsets": [], "mode": "search"}
+
+$ python thompson_search.py "aba" "ababa"
+{"matched": true, "end_offsets": [3, 5], "mode": "search"}
+
+$ python thompson_search.py "a(b|c)*d" "ad" --fullmatch
+{"matched": true, "mode": "fullmatch"}
+
+$ python -m unittest -v
+test_against_independent_reference (test_thompson.ThompsonTests.test_against_independent_reference) ... ok
+test_cli_and_documented_examples (test_thompson.ThompsonTests.test_cli_and_documented_examples) ... ok
+test_epsilon_with_loops_terminates (test_thompson.ThompsonTests.test_epsilon_with_loops_terminates) ... ok
+test_invalid_patterns (test_thompson.ThompsonTests.test_invalid_patterns) ... ok
+test_literal_escape (test_thompson.ThompsonTests.test_literal_escape) ... ok
+test_multiple_and_overlapping_ends (test_thompson.ThompsonTests.test_multiple_and_overlapping_ends) ... ok
+test_paper_pattern (test_thompson.ThompsonTests.test_paper_pattern) ... ok
+test_precedence (test_thompson.ThompsonTests.test_precedence) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.271s
+
+OK
