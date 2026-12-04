@@ -1,0 +1,65 @@
+[
+  {
+    "pattern": "a(b|c)*d",
+    "text": "zzabccdzz",
+    "expected": {
+      "matched": true,
+      "end_offsets": [
+        7
+      ],
+      "mode": "search"
+    }
+  },
+  {
+    "pattern": "a(b|c)*d",
+    "text": "zzabxdzz",
+    "expected": {
+      "matched": false,
+      "end_offsets": [],
+      "mode": "search"
+    }
+  },
+  {
+    "pattern": "aba",
+    "text": "ababa",
+    "expected": {
+      "matched": true,
+      "end_offsets": [
+        3,
+        5
+      ],
+      "mode": "search"
+    }
+  },
+  {
+    "pattern": "a*",
+    "text": "ba",
+    "expected": {
+      "matched": true,
+      "end_offsets": [
+        0,
+        1,
+        2
+      ],
+      "mode": "search"
+    }
+  },
+  {
+    "pattern": "a(b|c)*d",
+    "text": "ad",
+    "fullmatch": true,
+    "expected": {
+      "matched": true,
+      "mode": "fullmatch"
+    }
+  },
+  {
+    "pattern": "a(b|c)*d",
+    "text": "zzabccdzz",
+    "fullmatch": true,
+    "expected": {
+      "matched": false,
+      "mode": "fullmatch"
+    }
+  }
+]
